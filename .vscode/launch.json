@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Django",
+            "type": "debugpy", // Use "debugpy" for the modern Python debugger
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/manage.py",
+            "args": [
+                "runserver",
+                "--noreload" // The --noreload flag is important so the debugger can attach properly
+            ],
+            "django": true,
+            "justMyCode": true // Set to false to step into library code
+        }
+    ]
+}
