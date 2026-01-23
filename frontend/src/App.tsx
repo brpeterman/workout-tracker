@@ -9,14 +9,30 @@ const App: React.FC = () => {
   const [workoutTypes, setWorkoutTypes] = useState<WorkoutType[]>([]);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [hasNextPage, setHasNextPage] = useState(false);
-  const [filteredWorkouts, setFilteredWorkouts] = useState<Workout[]>([]);
   const [filterType, setFilterType] = useState<number | undefined>(undefined);
   const [filterDate, setFilterDate] = useState('');
   const [workoutPage, setWorkoutPage] = useState(1);
 
+  const fetchWorkouts = async () => {
+    try {
+      const requestParams = { page: workoutPage };
+      if (filterType) {
+        Object.assign(requestParams, { exercise_type: filterType });
+      }
+      if (filterDate) {
+        Object.assign(requestParams, { date: filterDate });
+      }
+      const response = await axios.get(`http://localhost:8000/api/workouts/`, { params: requestParams });
+      setWorkouts(response.data.results);
+      setHasNextPage(response.data.next !== null);
+    } catch (error) {
+      console.error('Error fetching workouts:', error);
+    }
+  };
+
   useEffect(() => {
     fetchWorkouts();
-  }, [workoutPage]);
+  }, [workoutPage, filterType, filterDate]);
 
   const fetchWorkoutTypes = async () => {
     try {
@@ -30,27 +46,6 @@ const App: React.FC = () => {
   useEffect(() => {
     fetchWorkoutTypes();
   }, []);
-
-  const fetchWorkouts = async () => {
-    try {
-      const response = await axios.get(`http://localhost:8000/api/workouts/?page=${workoutPage}`);
-      setWorkouts(response.data.results);
-      setHasNextPage(response.data.next !== null);
-    } catch (error) {
-      console.error('Error fetching workouts:', error);
-    }
-  };
-
-  useEffect(() => {
-    let filtered = workouts;
-    if (filterType) {
-      filtered = filtered.filter(w => w.exercise_type === filterType);
-    }
-    if (filterDate) {
-      filtered = filtered.filter(w => w.date.startsWith(filterDate));
-    }
-    setFilteredWorkouts(filtered);
-  }, [workouts, filterType, filterDate]);
 
   const handleAdd = (newWorkout: Workout) => {
     setWorkouts([newWorkout, ...workouts]);
@@ -79,7 +74,7 @@ const App: React.FC = () => {
           ))}
         </select>
         <input className="input" value={filterDate} onChange={e => setFilterDate(e.target.value)} type="date" />
-        <WorkoutTable workouts={filteredWorkouts} workoutTypes={workoutTypes} />
+        <WorkoutTable workouts={workouts} workoutTypes={workoutTypes} />
         <div className="mt-2 flex justify-between">
           <button className="button" onClick={() => setWorkoutPage(Math.max(workoutPage - 1, 1))} disabled={workoutPage === 1}>Previous</button>
           <span>Page {workoutPage}</span>
