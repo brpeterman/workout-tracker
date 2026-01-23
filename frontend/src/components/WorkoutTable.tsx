@@ -1,6 +1,7 @@
 import React from 'react';
-import { Workout } from '../types';
+import { Workout, WorkoutType } from '../types';
 import { WorkoutNotes } from './WorkoutNotes';
+import { useWorkoutTypes } from '../hooks';
 
 interface WorkoutTableProps {
   workouts: Workout[];
@@ -11,6 +12,8 @@ const WorkoutTableHeadCell = ({ children, ...props }: { children: React.ReactNod
 );
 
 const WorkoutTable: React.FC<WorkoutTableProps> = ({ workouts }) => {
+  const workoutTypes = useWorkoutTypes();
+
   return (
     <table className="
         w-full
@@ -35,7 +38,7 @@ const WorkoutTable: React.FC<WorkoutTableProps> = ({ workouts }) => {
       <tbody>
         {workouts.map(workout => (
           <tr key={workout.id}>
-            <td>{workout.exercise_type}</td>
+            <td>{workoutTypes.find((type: WorkoutType) => type.id === workout.exercise_type)?.name || '-'}</td>
             <td>{workout.duration}</td>
             <td>{workout.reps || '-'}</td>
             <td>{workout.sets || '-'}</td>

@@ -6,7 +6,8 @@
     border-gray-500
     p-2
     rounded
-    w-full;
+    w-full
+    disabled:bg-gray-600;
 }
 
 .button {
@@ -14,28 +15,7 @@
     bg-green-500
     text-white
     rounded
+    p-2
     hover:bg-green-600
     cursor-pointer;
-}
-
-form div {
-  margin-bottom: 10px;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-}
-
-button {
-  padding: 10px;
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #45a049;
 }

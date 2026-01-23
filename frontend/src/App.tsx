@@ -2,14 +2,15 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import WorkoutForm from './components/WorkoutForm';
 import WorkoutTable from './components/WorkoutTable';
-import { Workout } from './types';
+import { Workout, WorkoutType } from './types';
 import './App.css';
-import { BasicFormInput } from './components';
+import { useWorkoutTypes } from './hooks';
 
 const App: React.FC = () => {
+  const workoutTypes = useWorkoutTypes();
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [filteredWorkouts, setFilteredWorkouts] = useState<Workout[]>([]);
-  const [filterType, setFilterType] = useState('');
+  const [filterType, setFilterType] = useState<number | undefined>(undefined);
   const [filterDate, setFilterDate] = useState('');
 
   useEffect(() => {
@@ -28,7 +29,7 @@ const App: React.FC = () => {
   useEffect(() => {
     let filtered = workouts;
     if (filterType) {
-      filtered = filtered.filter(w => w.exercise_type.toLowerCase().includes(filterType.toLowerCase()));
+      filtered = filtered.filter(w => w.exercise_type === filterType);
     }
     if (filterDate) {
       filtered = filtered.filter(w => w.date.startsWith(filterDate));
@@ -55,7 +56,12 @@ const App: React.FC = () => {
       ">Workout Tracker</h1>
       <WorkoutForm onAdd={handleAdd} />
       <section>
-        <input className="input" value={filterType} onChange={e => setFilterType(e.target.value)} placeholder="Filter by exercise type" />
+        <select className="input bg-gray-50 dark:bg-gray-900" value={filterType} onChange={e => setFilterType(e.target.value ? parseInt(e.target.value) : undefined)}>
+          <option value="">All Exercise Types</option>
+          {workoutTypes.toSorted((a, b) => a.name.localeCompare(b.name)).map((type: WorkoutType) => (
+            <option key={type.id} value={type.id}>{type.name}</option>
+          ))}
+        </select>
         <input className="input" value={filterDate} onChange={e => setFilterDate(e.target.value)} type="date" />
       </section>
       <WorkoutTable workouts={filteredWorkouts} />
