@@ -7,21 +7,40 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Workout',
+            name="Workout",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('exercise_type', models.CharField(max_length=100)),
-                ('duration', models.PositiveIntegerField(help_text='Duration in minutes')),
-                ('reps', models.PositiveIntegerField()),
-                ('sets', models.PositiveIntegerField()),
-                ('resistance', models.DecimalField(blank=True, decimal_places=2, help_text='Resistance lbs', max_digits=6, null=True)),
-                ('notes', models.TextField(blank=True)),
-                ('date', models.DateTimeField(auto_now_add=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("exercise_type", models.CharField(max_length=100)),
+                (
+                    "duration",
+                    models.PositiveIntegerField(help_text="Duration in minutes"),
+                ),
+                ("reps", models.PositiveIntegerField()),
+                ("sets", models.PositiveIntegerField()),
+                (
+                    "resistance",
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=2,
+                        help_text="Resistance lbs",
+                        max_digits=6,
+                        null=True,
+                    ),
+                ),
+                ("notes", models.TextField(blank=True)),
+                ("date", models.DateTimeField(auto_now_add=True)),
             ],
         ),
     ]

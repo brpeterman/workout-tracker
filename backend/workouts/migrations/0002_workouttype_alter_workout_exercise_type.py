@@ -7,23 +7,33 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('workouts', '0001_initial'),
+        ("workouts", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='WorkoutType',
+            name="WorkoutType",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=100, unique=True)),
-                ('has_reps', models.BooleanField(default=False)),
-                ('has_sets', models.BooleanField(default=False)),
-                ('has_resistance', models.BooleanField(default=False)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=100, unique=True)),
+                ("has_reps", models.BooleanField(default=False)),
+                ("has_sets", models.BooleanField(default=False)),
+                ("has_resistance", models.BooleanField(default=False)),
             ],
         ),
         migrations.AlterField(
-            model_name='workout',
-            name='exercise_type',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='workouts.workouttype'),
+            model_name="workout",
+            name="exercise_type",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="workouts.workouttype"
+            ),
         ),
     ]

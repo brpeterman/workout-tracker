@@ -3,7 +3,7 @@ export interface Workout {
   exercise_type: number;
   duration: number;
   reps: number | null;
-  sets: number| null;
+  sets: number | null;
   resistance: number | null;
   notes: string;
   date: string;

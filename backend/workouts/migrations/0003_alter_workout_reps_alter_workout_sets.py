@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('workouts', '0002_workouttype_alter_workout_exercise_type'),
+        ("workouts", "0002_workouttype_alter_workout_exercise_type"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='workout',
-            name='reps',
+            model_name="workout",
+            name="reps",
             field=models.PositiveIntegerField(null=True),
         ),
         migrations.AlterField(
-            model_name='workout',
-            name='sets',
+            model_name="workout",
+            name="sets",
             field=models.PositiveIntegerField(null=True),
         ),
     ]
