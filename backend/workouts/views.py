@@ -7,5 +7,6 @@ class WorkoutViewSet(viewsets.ModelViewSet):
     serializer_class = WorkoutSerializer
 
 class WorkoutTypeViewSet(viewsets.ModelViewSet):
+    pagination_class = None
     queryset = WorkoutType.objects.all()
     serializer_class = WorkoutTypeSerializer

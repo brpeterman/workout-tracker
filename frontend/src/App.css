@@ -7,15 +7,20 @@
     p-2
     rounded
     w-full
+    bg-gray-50
+    dark:bg-gray-900
     disabled:bg-gray-600;
 }
 
 .button {
   @apply
     bg-green-500
+    dark:bg-green-700
     text-white
     rounded
     p-2
     hover:bg-green-600
-    cursor-pointer;
+    cursor-pointer
+    disabled:bg-gray-400
+    disabled:cursor-not-allowed;
 }

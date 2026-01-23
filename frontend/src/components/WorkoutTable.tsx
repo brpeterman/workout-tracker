@@ -1,19 +1,21 @@
 import React from 'react';
 import { Workout, WorkoutType } from '../types';
 import { WorkoutNotes } from './WorkoutNotes';
-import { useWorkoutTypes } from '../hooks';
 
 interface WorkoutTableProps {
   workouts: Workout[];
+  workoutTypes: WorkoutType[];
 }
 
-const WorkoutTableHeadCell = ({ children, ...props }: { children: React.ReactNode }) => (
-    <th className="text-left" {...props}>{children}</th>
+const WorkoutTableHeadCell = ({ children, ...props }: { children: React.ReactNode, props?: React.ThHTMLAttributes<HTMLTableCellElement> }) => (
+    <th className="text-left p-1" {...props}>{children}</th>
 );
 
-const WorkoutTable: React.FC<WorkoutTableProps> = ({ workouts }) => {
-  const workoutTypes = useWorkoutTypes();
+const WorkoutTableCell = ({ children, ...props }: { children: React.ReactNode, props?: React.TdHTMLAttributes<HTMLTableCellElement> }) => (
+    <td className="text-left p-1" {...props}>{children}</td>
+);
 
+const WorkoutTable: React.FC<WorkoutTableProps> = ({ workouts, workoutTypes }) => {
   return (
     <table className="
         w-full
@@ -36,15 +38,16 @@ const WorkoutTable: React.FC<WorkoutTableProps> = ({ workouts }) => {
         </tr>
       </thead>
       <tbody>
-        {workouts.map(workout => (
-          <tr key={workout.id}>
-            <td>{workoutTypes.find((type: WorkoutType) => type.id === workout.exercise_type)?.name || '-'}</td>
-            <td>{workout.duration}</td>
-            <td>{workout.reps || '-'}</td>
-            <td>{workout.sets || '-'}</td>
-            <td>{workout.resistance || '-'}</td>
-            <td><WorkoutNotes notes={workout.notes} /></td>
-            <td>{new Date(workout.date).toLocaleDateString()}</td>
+        {workouts.map((workout, index) => (
+          <tr key={workout.id}
+              className={index % 2 === 0 ? 'bg-gray-100 dark:bg-gray-900' : 'bg-gray-200 dark:bg-gray-800'}>
+            <WorkoutTableCell>{workoutTypes.find((type: WorkoutType) => type.id === workout.exercise_type)?.name || '-'}</WorkoutTableCell>
+            <WorkoutTableCell>{workout.duration}</WorkoutTableCell>
+            <WorkoutTableCell>{workout.reps || '-'}</WorkoutTableCell>
+            <WorkoutTableCell>{workout.sets || '-'}</WorkoutTableCell>
+            <WorkoutTableCell>{workout.resistance || '-'}</WorkoutTableCell>
+            <WorkoutTableCell><WorkoutNotes notes={workout.notes} /></WorkoutTableCell>
+            <WorkoutTableCell>{new Date(workout.date).toLocaleDateString()}</WorkoutTableCell>
           </tr>
         ))}
       </tbody>

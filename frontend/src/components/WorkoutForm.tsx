@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Workout, WorkoutType } from '../types';
-import { useWorkoutTypes } from '../hooks';
 
 interface WorkoutFormProps {
   onAdd: (workout: Workout) => void;
+  workoutTypes: WorkoutType[];
 }
 
-const WorkoutForm: React.FC<WorkoutFormProps> = ({ onAdd }) => {
-  const workoutTypes = useWorkoutTypes();
+const WorkoutForm: React.FC<WorkoutFormProps> = ({ onAdd, workoutTypes }) => {
   const [selectedWorkoutType, setSelectedWorkoutType] = useState<WorkoutType | null>(null);
   const [formData, setFormData] = useState({
     exercise_type: '',
@@ -49,7 +48,7 @@ const WorkoutForm: React.FC<WorkoutFormProps> = ({ onAdd }) => {
   return (
     <form onSubmit={handleSubmit}>
       <div>
-        <select className="input bg-gray-50 dark:bg-gray-900" name="exercise_type" value={formData.exercise_type} onChange={handleWorkoutTypeChange} required>
+        <select className="input" name="exercise_type" value={formData.exercise_type} onChange={handleWorkoutTypeChange} required>
           <option value="" disabled>Select Exercise Type</option>
           {workoutTypes.toSorted((a: WorkoutType, b: WorkoutType) => a.name.localeCompare(b.name)).map((type: WorkoutType) => (
             <option key={type.id} value={type.name}>{type.name}</option>

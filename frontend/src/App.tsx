@@ -4,23 +4,38 @@ import WorkoutForm from './components/WorkoutForm';
 import WorkoutTable from './components/WorkoutTable';
 import { Workout, WorkoutType } from './types';
 import './App.css';
-import { useWorkoutTypes } from './hooks';
 
 const App: React.FC = () => {
-  const workoutTypes = useWorkoutTypes();
+  const [workoutTypes, setWorkoutTypes] = useState<WorkoutType[]>([]);
   const [workouts, setWorkouts] = useState<Workout[]>([]);
+  const [hasNextPage, setHasNextPage] = useState(false);
   const [filteredWorkouts, setFilteredWorkouts] = useState<Workout[]>([]);
   const [filterType, setFilterType] = useState<number | undefined>(undefined);
   const [filterDate, setFilterDate] = useState('');
+  const [workoutPage, setWorkoutPage] = useState(1);
 
   useEffect(() => {
     fetchWorkouts();
+  }, [workoutPage]);
+
+  const fetchWorkoutTypes = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/workout-types/');
+      setWorkoutTypes(response.data);
+    } catch (error) {
+      console.error('Error fetching workout types:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorkoutTypes();
   }, []);
 
   const fetchWorkouts = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/workouts/');
-      setWorkouts(response.data);
+      const response = await axios.get(`http://localhost:8000/api/workouts/?page=${workoutPage}`);
+      setWorkouts(response.data.results);
+      setHasNextPage(response.data.next !== null);
     } catch (error) {
       console.error('Error fetching workouts:', error);
     }
@@ -54,17 +69,23 @@ const App: React.FC = () => {
         text-xl
         font-bold
       ">Workout Tracker</h1>
-      <WorkoutForm onAdd={handleAdd} />
-      <section>
-        <select className="input bg-gray-50 dark:bg-gray-900" value={filterType} onChange={e => setFilterType(e.target.value ? parseInt(e.target.value) : undefined)}>
+      <WorkoutForm onAdd={handleAdd} workoutTypes={workoutTypes} />
+      <section className="mt-2">
+        <h2 className="text-lg font-bold">History</h2>
+        <select className="input" value={filterType} onChange={e => setFilterType(e.target.value ? parseInt(e.target.value) : undefined)}>
           <option value="">All Exercise Types</option>
           {workoutTypes.toSorted((a, b) => a.name.localeCompare(b.name)).map((type: WorkoutType) => (
             <option key={type.id} value={type.id}>{type.name}</option>
           ))}
         </select>
         <input className="input" value={filterDate} onChange={e => setFilterDate(e.target.value)} type="date" />
+        <WorkoutTable workouts={filteredWorkouts} workoutTypes={workoutTypes} />
+        <div className="mt-2 flex justify-between">
+          <button className="button" onClick={() => setWorkoutPage(Math.max(workoutPage - 1, 1))} disabled={workoutPage === 1}>Previous</button>
+          <span>Page {workoutPage}</span>
+          <button className="button" onClick={() => setWorkoutPage(workoutPage + 1)} disabled={!hasNextPage}>Next</button>
+        </div>
       </section>
-      <WorkoutTable workouts={filteredWorkouts} />
     </div>
   );
 };
